@@ -84,7 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <link href="/brand-kit.css"> would re-introduce a render-blocking
             resource AND suppress the platform inline (which keys off the link's
             absence). */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
       </head>
       <body className="overflow-x-clip" style={{ backgroundColor: '#F8F3EB' }}>
         <div className="flex min-h-screen flex-col">

@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       <div className="container-x pt-8 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
         <Link href="/" className="hover:text-walnut-deep">Home</Link>
