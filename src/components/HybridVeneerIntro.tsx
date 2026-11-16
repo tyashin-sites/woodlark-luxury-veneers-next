@@ -4,7 +4,7 @@ import Link from 'next/link';
 // and on every product page so the material is defined wherever a visitor lands.
 // British/Indian spelling throughout, to match the rest of the site.
 const HYBRID_VENEER_COPY = [
-  'Hybrid veneer is an advanced decorative surfacing material that combines the elegance of natural wood with the consistency of engineered veneer. Crafted through a specialised process, it offers the richness of real wood grains while ensuring uniformity in texture, colour, and pattern.',
+  'Hybrid wood veneer is an advanced decorative surfacing material that combines the elegance of natural wood with the consistency of engineered veneer. Crafted through a specialised process, it offers the richness of real wood grains while ensuring uniformity in texture, colour, and pattern.',
   'Ideal for premium furniture, wall panelling, cabinetry, and interior décor, hybrid veneer provides excellent durability, easy maintenance, and a luxurious finish. Its ability to replicate exotic wood aesthetics while remaining cost-effective makes it a preferred choice for architects, interior designers, and furniture manufacturers seeking high-quality, sustainable, and visually appealing solutions.',
 ];
 
@@ -24,7 +24,7 @@ export function HybridVeneerIntro({
     >
       <div className="max-w-3xl">
         <div className="text-[10px] uppercase tracking-[0.3em] text-brass mb-4">
-          What is Hybrid Veneer
+          What is Hybrid Wood Veneer
         </div>
         <h2
           className={`font-display text-walnut-deep mb-6 ${

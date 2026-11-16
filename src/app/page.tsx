@@ -39,15 +39,21 @@ export default async function HomePage() {
       <section className="relative isolate min-h-[92vh] flex flex-col justify-end overflow-hidden">
         <HeroCarousel />
         <div className="container-x relative pb-20 pt-32 md:pb-28 md:pt-40">
-          <div className="text-[11px] uppercase tracking-[0.4em] text-brass mb-6">
-            Hybrid Wood Veneer
-          </div>
+          {/* The eyebrow lives INSIDE the h1 (2026-11-15): Search Console showed the
+              page collecting dental "hybrid veneers" searches, and the old h1 never
+              said what the product is. Same look, but the h1 now reads
+              "Hybrid Wood Veneer — Embracing Italian excellence…". */}
           <h1 className="font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.95] text-cream max-w-4xl text-balance">
+            <span className="block font-sans text-[11px] font-normal leading-normal uppercase tracking-[0.4em] text-brass mb-6">
+              Hybrid Wood Veneer
+            </span>
+            <span className="sr-only"> — </span>
             Embracing Italian excellence,<br />
             <em className="text-brass not-italic font-light">a future of fine veneers.</em>
           </h1>
           <p className="mt-8 max-w-xl text-base md:text-lg text-cream/80 leading-relaxed">
-            A legacy of more than 30 years. See what&apos;s beyond the surface — see timeless grains.
+            Hybrid wood veneer sheets for furniture, wall panelling and cabinetry, from a legacy
+            of more than 30 years. See what&apos;s beyond the surface — see timeless grains.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
             {/* RESTORED 2026-08-11: primary CTA points at /collection again now that the
