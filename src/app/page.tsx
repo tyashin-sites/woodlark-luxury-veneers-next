@@ -9,6 +9,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { ProductSearch } from '@/components/ProductSearch';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { listProducts, listCategories, toView, sortByCode } from '@/lib/api';
+import { toSearchItem } from '@/lib/search-item';
 import { siteConfig, siteUrl } from '@/lib/site';
 
 export const revalidate = 60;
@@ -89,7 +90,7 @@ export default async function HomePage() {
             </h2>
           </div>
           <div className="md:col-span-7 flex justify-start md:justify-end">
-            <ProductSearch products={views} variant="inline" />
+            <ProductSearch products={views.map(toSearchItem)} variant="inline" />
           </div>
         </div>
       </section>

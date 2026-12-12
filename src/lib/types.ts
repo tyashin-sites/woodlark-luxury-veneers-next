@@ -52,5 +52,5 @@ export interface ProductView {
   tags: string[];
   features: string[];         // extracted from description bullet points if present, else empty
   availableSizes: SheetSize[]; // sheet sizes this design comes in (src/lib/sizes.ts)
-  price?: { amount: number; compareAt?: number; currency: string };
+  // No price field on purpose: the site shows no prices (tyashin-platform#171).
 }
