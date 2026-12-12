@@ -36,6 +36,8 @@ export interface ApiCategory {
   isActive: boolean;
 }
 
+import type { SheetSize } from './sizes';
+
 // Light view derived from ApiProduct for display purposes
 export interface ProductView {
   slug: string;
@@ -49,5 +51,6 @@ export interface ProductView {
   categorySlug?: string;
   tags: string[];
   features: string[];         // extracted from description bullet points if present, else empty
+  availableSizes: SheetSize[]; // sheet sizes this design comes in (src/lib/sizes.ts)
   price?: { amount: number; compareAt?: number; currency: string };
 }
