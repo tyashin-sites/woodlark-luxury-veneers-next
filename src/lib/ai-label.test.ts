@@ -47,3 +47,25 @@ test('body edge cases: no alt, quotes in alt, $ in alt, aria-hidden, no AI image
   const plain = `<p>No AI here</p><img src="${PRODUCT}" alt="H-76">`;
   assert.equal(markAiImagesInHtml(plain), plain);
 });
+
+test('client-confirmed AI upload (natural variation infographic) gets the tag; other uploads do not', () => {
+  const NV = 'https://woodlarkveneer.com/images/blog/natural-variation-in-hybrid-veneer.jpg';
+  assert.deepEqual(aiImageProps(NV, 'Natural Variation'), { alt: 'AI-generated image: Natural Variation', 'data-ty-ai': '1' });
+  assert.equal(isAiImageUrl('https://www.woodlarkveneer.com/images/blog/natural-variation-in-hybrid-veneer.jpg'), true);
+  assert.equal(isAiImageUrl('/images/blog/natural-variation-in-hybrid-veneer.jpg'), true);
+  assert.equal(isAiImageUrl(`/_next/image?url=${encodeURIComponent(NV)}&w=640`), true);
+  assert.equal(isAiImageUrl('/_next/image?url=%2Fimages%2Fblog%2Fnatural-variation-in-hybrid-veneer.jpg&w=640'), true);
+  assert.equal(isAiImageUrl('https://woodlarkveneer.com/images/blog/other-infographic.jpg'), false);
+  assert.equal(isAiImageUrl('https://woodlarkveneer.com/images/blog/natural-variation-in-hybrid-veneer.jpg.bak'), false);
+  assert.equal(isAiImageUrl('https://evil.example/images/blog/natural-variation-in-hybrid-veneer.jpg'), false);
+  assert.equal(isAiImageUrl('/images/woodlark-logo.jpg'), false);
+
+  const body =
+    `<img src="${NV}" alt="Woodlark infographic: natural variation" loading="lazy" class="w-full rounded-xl" />` +
+    `<img src="/images/woodlark-logo.jpg" alt="Woodlark">`;
+  assert.equal(
+    markAiImagesInHtml(body),
+    `<img src="${NV}" alt="AI-generated image: Woodlark infographic: natural variation" loading="lazy" class="w-full rounded-xl" data-ty-ai="1" />` +
+      `<img src="/images/woodlark-logo.jpg" alt="Woodlark">`
+  );
+});
