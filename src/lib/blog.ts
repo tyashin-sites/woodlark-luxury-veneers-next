@@ -16,8 +16,14 @@
 // Server Components (the /blog routes + the root layout); the client Header /
 // Footer receive `hasPosts` as a prop and never see the key.
 
+import { sortNewestFirst, pageOf } from './blog-order';
+
 const DEFAULT_API_BASE = 'https://website-api.tyashin.com';
 const LIST_LIMIT = 9;
+/** API page size when collecting every post to sort them by date. */
+const FETCH_ALL_LIMIT = 100;
+/** Safety stop: never walk more than this many API pages (5,000 posts). */
+const FETCH_ALL_MAX_PAGES = 50;
 
 /** Server-only: API base + key from the Worker runtime / build env. */
 function resolveEnv(): { key: string; base: string } {
@@ -132,24 +138,40 @@ async function fetchPublicJson<T>(path: string, init?: RequestInit): Promise<T |
 }
 
 /**
- * A page of posts from the platform's public API. Posts come back already
- * pinned/featured-first then newest (the backend sorts). Fails closed: any
- * error yields an empty/inactive list so the route renders notFound, not a 500.
- * Paired with `force-dynamic` on the route, so `no-store` keeps it fresh.
+ * Every published post, newest publish date first. The platform's list API
+ * does not return posts in date order, so we collect all of them (a few
+ * requests at most) and sort here; new posts land on top automatically.
+ */
+async function fetchAllPostsNewestFirst(): Promise<BlogListItem[] | null> {
+  const all: BlogListItem[] = [];
+  for (let p = 1; p <= FETCH_ALL_MAX_PAGES; p++) {
+    const json = await fetchPublicJson<PublicListEnvelope>(
+      `/api/v1/public/blog/posts?page=${p}&limit=${FETCH_ALL_LIMIT}`,
+      { cache: 'no-store' }
+    );
+    if (!json) return null;
+    const batch = Array.isArray(json.data) ? json.data : [];
+    all.push(...batch.map(mapListItem));
+    const totalPages = json.meta?.totalPages ?? 1;
+    if (batch.length === 0 || p >= totalPages) break;
+  }
+  return sortNewestFirst(all);
+}
+
+/**
+ * One page of posts, newest publish date first across the whole blog (not
+ * just within the page). Fails closed: any error yields an empty/inactive
+ * list so the route renders notFound, not a 500. Paired with `force-dynamic`
+ * on the route, so `no-store` keeps it fresh.
  */
 export async function listPosts(page = 1): Promise<BlogListResponse> {
   const p = page > 0 ? Math.floor(page) : 1;
   const empty: BlogListResponse = { active: false, posts: [], total: 0, page: p, totalPages: 0 };
   try {
-    const json = await fetchPublicJson<PublicListEnvelope>(
-      `/api/v1/public/blog/posts?page=${p}&limit=${LIST_LIMIT}`,
-      { cache: 'no-store' }
-    );
-    if (!json) return empty;
-    const posts = Array.isArray(json.data) ? json.data.map(mapListItem) : [];
-    const total = json.meta?.total ?? 0;
-    const totalPages = json.meta?.totalPages ?? (total > 0 ? 1 : 0);
-    return { active: total > 0, posts, total, page: json.meta?.page ?? p, totalPages };
+    const sorted = await fetchAllPostsNewestFirst();
+    if (!sorted || sorted.length === 0) return empty;
+    const { items, total, totalPages } = pageOf(sorted, p, LIST_LIMIT);
+    return { active: total > 0, posts: items, total, page: p, totalPages };
   } catch {
     return empty;
   }

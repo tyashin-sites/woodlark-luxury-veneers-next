@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { listPosts, formatBlogDate } from '@/lib/blog';
 import { siteConfig, siteUrl } from '@/lib/site';
+import { aiImageProps } from '@/lib/ai-label';
 
 // Fresh SSR on every request (matches the platform's per-request blog render):
 // new/pinned posts appear immediately and the notFound gate reflects live state.
@@ -56,7 +57,7 @@ export default async function BlogIndexPage({ searchParams }: Search) {
                 {post.featuredImage ? (
                   <img
                     src={post.featuredImage}
-                    alt={post.title}
+                    {...aiImageProps(post.featuredImage, post.title)}
                     loading="lazy"
                     className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
