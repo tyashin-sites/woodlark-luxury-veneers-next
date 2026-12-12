@@ -4,10 +4,11 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { optimizedSrc } from '@/lib/img';
-import type { ProductView } from '@/lib/types';
+import { searchItems, type SearchItem } from '@/lib/search-item';
 
 interface Props {
-  products: ProductView[];
+  // Slim items only (src/lib/search-item.ts): every prop here ships to the browser.
+  products: SearchItem[];
   variant?: 'hero' | 'inline';
   placeholder?: string;
 }
@@ -21,16 +22,7 @@ export function ProductSearch({
 }: Props) {
   const [q, setQ] = useState('');
   const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    if (!needle) return [];
-    return products
-      .filter(
-        (p) =>
-          p.sku.toLowerCase().includes(needle) ||
-          p.name.toLowerCase().includes(needle) ||
-          p.tags.some((t) => t.toLowerCase().includes(needle)),
-      )
-      .slice(0, 5);
+    return searchItems(products, q);
   }, [q, products]);
 
   const isHero = variant === 'hero';

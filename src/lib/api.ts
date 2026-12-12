@@ -91,11 +91,9 @@ export function toView(p: ApiProduct, categories: ApiCategory[] = []): ProductVi
     tags: p.tags ?? [],
     features,
     availableSizes: availableSizes(p.sku || p.name),
-    price: {
-      amount: p.price / 100,
-      compareAt: p.compareAtPrice ? p.compareAtPrice / 100 : undefined,
-      currency: 'INR',
-    },
+    // No price: the site shows no prices anywhere (customer directive). The
+    // API record's price must not be copied into anything a page renders or
+    // hands to a client component (tyashin-platform#171).
   };
 }
 
