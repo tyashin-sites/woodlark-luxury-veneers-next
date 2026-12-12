@@ -20,9 +20,41 @@ const AI_URL_RE = /(?:\/|%2F)public(?:\/|%2F)media(?:\/|%2F)ai-images(?:\/|%2F)/
 
 export const AI_ALT_PREFIX = 'AI-generated image';
 
-/** True for an image Tyashin's AI generators made (served from `ai-images/`). */
+/**
+ * Uploaded images (not from Tyashin's AI generators) that the client has
+ * confirmed are AI-made, so they get the same tag. One path per image, as
+ * served from this site's public/ folder. Add an image here only on the
+ * client's word.
+ * - natural-variation-in-hybrid-veneer.jpg: 4 Nov 2026 post's infographic,
+ *   confirmed AI-made by the Woodlark marketing owner on 12 Dec 2026
+ *   (tyashin-platform#174).
+ */
+export const CONFIRMED_AI_UPLOADS: readonly string[] = ['/images/blog/natural-variation-in-hybrid-veneer.jpg'];
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Matches a confirmed upload's path, raw or URL-encoded (next/image `?url=`),
+ * relative or on this site's host, and only as the whole path (so a file that
+ * merely starts with the same name does not match).
+ */
+const CONFIRMED_RE = CONFIRMED_AI_UPLOADS.length
+  ? new RegExp(
+      `(?:^|[\\s"'=,]|%3D|https?:\\/\\/(?:www\\.)?woodlarkveneer\\.com|https?%3A%2F%2F(?:www\\.)?woodlarkveneer\\.com)(?:${CONFIRMED_AI_UPLOADS.map(
+        (p) => `${escapeRe(p)}|${escapeRe(encodeURIComponent(p))}`
+      ).join('|')})(?=$|[?&#\\s"',]|%3F|%26)`,
+      'i'
+    )
+  : null;
+
+/**
+ * True for an image Tyashin's AI generators made (served from `ai-images/`),
+ * or an uploaded image the client confirmed is AI-made (CONFIRMED_AI_UPLOADS).
+ */
 export function isAiImageUrl(url: string | null | undefined): boolean {
-  return typeof url === 'string' && AI_URL_RE.test(url);
+  return typeof url === 'string' && (AI_URL_RE.test(url) || (CONFIRMED_RE?.test(url) ?? false));
 }
 
 /** Alt text that says the image is AI-generated, keeping the author's own text. */
@@ -53,10 +85,11 @@ function attrValue(tag: string, name: string): string | null {
 /**
  * Mark every AI <img> in a post's HTML body (the auto-authored posts inline
  * their poster there) so it gets the tag too. Images already marked are left
- * alone; non-AI images (product shots, uploaded infographics) are untouched.
+ * alone; non-AI images (product shots, uploaded infographics not on the
+ * confirmed list) are untouched.
  */
 export function markAiImagesInHtml(html: string): string {
-  if (!html || !AI_URL_RE.test(html)) return html;
+  if (!html || !(AI_URL_RE.test(html) || CONFIRMED_RE?.test(html))) return html;
   return html.replace(IMG_TAG_RE, (tag) => {
     const isAi = ['src', 'srcset', 'data-src', 'data-srcset'].some((n) => isAiImageUrl(attrValue(tag, n)));
     if (!isAi || attrValue(tag, 'data-ty-ai') !== null) return tag;
