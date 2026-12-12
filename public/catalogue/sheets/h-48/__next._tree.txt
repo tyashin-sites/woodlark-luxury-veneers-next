@@ -1,0 +1,10 @@
+:HL["/catalogue/_next/static/chunks/03s7m396j3730.css","style"]
+:HL["/catalogue/_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/catalogue/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/catalogue/_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/catalogue/_next/static/chunks/388klaxg5qns1.css","style"]
+:HL["https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=640&f=auto","image",{"imageSrcSet":"https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=320&f=auto 320w, https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=480&f=auto 480w, https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=640&f=auto 640w, https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=720&f=auto 720w, https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=900&f=auto 900w, https://website-api.tyashin.com/api/v1/public/media/ecommerce/6a1c9aa66933b758bf066427/media/1786479679842-48.jpg?w=1200&f=auto 1200w","imageSizes":"(max-width: 760px) 88vw, 420px"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"code","t":"d","k":"h-48","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"sheets","h":96,"c":"$Q2"}]]
+0:{"b":"q9fDZoI0xxtd4v5YGWKNP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
