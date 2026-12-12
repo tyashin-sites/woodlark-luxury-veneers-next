@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPost, formatBlogDate } from '@/lib/blog';
 import { siteConfig, siteUrl } from '@/lib/site';
+import { aiImageProps, markAiImagesInHtml } from '@/lib/ai-label';
 
 // SSR on every request — see /blog/page.tsx for rationale (freshness + gate).
 export const dynamic = 'force-dynamic';
@@ -95,13 +96,15 @@ export default async function BlogPostPage({ params }: Params) {
         {post.featuredImage && !post.content?.includes(post.featuredImage) && (
           <img
             src={post.featuredImage}
-            alt={post.title}
+            {...aiImageProps(post.featuredImage, post.title)}
             className="mt-10 w-full aspect-[16/9] object-cover bg-muted"
           />
         )}
 
-        {/* Platform-authored trusted HTML rendered in Woodlark's prose style. */}
-        <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: post.content }} />
+        {/* Platform-authored trusted HTML rendered in Woodlark's prose style.
+            Every AI image in it is marked so the platform draws the
+            "AI-generated" tag on it (see src/lib/ai-label.ts). */}
+        <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: markAiImagesInHtml(post.content) }} />
 
         <div className="mt-16 pt-8 border-t border-border">
           <a
