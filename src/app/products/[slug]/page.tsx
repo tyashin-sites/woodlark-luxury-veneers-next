@@ -7,6 +7,7 @@ import { HybridVeneerIntro } from '@/components/HybridVeneerIntro';
 import { getProductBySlug, listProducts, listCategories, toView } from '@/lib/api';
 import { optimizedSrc, imgSrcSet, shareImage, HERO_WIDTHS, PRODUCT_HERO_SIZES } from '@/lib/img';
 import { siteConfig, siteUrl, pageMetadata } from '@/lib/site';
+import { availableSizes, describeSizes, SIZE_LABEL } from '@/lib/sizes';
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -39,9 +40,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = `${code} Hybrid Veneer Sheet`;
   const description =
     p.shortDescription ??
-    `${p.name} hybrid veneer from Woodlark — available in 8x4 and 10x4 sheets with consistent tone and grain at project scale.`;
-  // Adds Twitter Card alongside canonical + OG. Product+Offer JSON-LD is
-  // injected by the Tyashin platform edge.
+    `${p.name} hybrid veneer from Woodlark — available in ${describeSizes(availableSizes(p.sku || p.name))} sheets with consistent tone and grain at project scale.`;
+  // Adds Twitter Card alongside canonical + OG. Product JSON-LD is emitted by
+  // the page body below.
   // `shareImage` bounds the width — the stored URL is a full-resolution camera
   // original, which scrapers won't fetch.
   return pageMetadata({ title, description, path: `/products/${p.slug}`, image: shareImage(img) });
@@ -73,15 +74,16 @@ export default async function ProductPage({ params }: Params) {
     description: product.description,
     brand: { '@type': 'Brand', name: 'Woodlark' },
     category: view.category,
-    offers: view.price
-      ? {
-          '@type': 'Offer',
-          priceCurrency: view.price.currency,
-          price: String(view.price.amount),
-          availability: 'https://schema.org/InStock',
-          url: siteUrl(`/products/${view.slug}`),
-        }
-      : undefined,
+    url: siteUrl(`/products/${view.slug}`),
+    // Sheet sizes as data (src/lib/sizes.ts), matching what the page shows.
+    additionalProperty: view.availableSizes.map((s) => ({
+      '@type': 'PropertyValue',
+      name: 'Sheet size',
+      value: SIZE_LABEL[s],
+    })),
+    // No `offers`: the site shows no prices anywhere (customer directive,
+    // 2026-12-12). Pricing is by enquiry, through a dealer or WhatsApp — the
+    // product record's price field must never reach the page or its JSON-LD.
   };
 
   return (
@@ -160,6 +162,10 @@ export default async function ProductPage({ params }: Params) {
                 <div className="text-walnut-deep">{view.category}</div>
               </div>
             )}
+            <div className="col-span-2" data-sheet-sizes={view.availableSizes.join(' ')}>
+              <div className="text-[10px] uppercase tracking-[0.25em] text-brass mb-1">Sheet sizes</div>
+              <div className="text-walnut-deep">{describeSizes(view.availableSizes)}</div>
+            </div>
           </div>
         </div>
       </section>

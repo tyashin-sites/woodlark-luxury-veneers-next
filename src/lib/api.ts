@@ -2,6 +2,7 @@
 // client-side both go through here so swapping URLs, keys, or auth headers
 // only happens in one place.
 import type { ApiProduct, ApiCategory, ProductView } from './types';
+import { availableSizes } from './sizes';
 
 const API_URL =
   process.env.NEXT_PUBLIC_TYASHIN_API_URL || 'https://website-api.tyashin.com';
@@ -89,6 +90,7 @@ export function toView(p: ApiProduct, categories: ApiCategory[] = []): ProductVi
     categorySlug: cat?.slug,
     tags: p.tags ?? [],
     features,
+    availableSizes: availableSizes(p.sku || p.name),
     price: {
       amount: p.price / 100,
       compareAt: p.compareAtPrice ? p.compareAtPrice / 100 : undefined,

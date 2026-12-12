@@ -16,6 +16,8 @@
  *  - `id` is the deep-link anchor (#<id>) — never change one once live.
  */
 
+import { eightByFourOnlyList } from './sizes';
+
 export type FaqLink = { label: string; href: string; external?: boolean };
 
 export type Faq = {
@@ -47,7 +49,8 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: 'sheet-sizes',
         q: 'What sheet sizes does Woodlark hybrid veneer come in?',
-        a: 'Woodlark hybrid wood veneer is available in two sheet sizes: 8×4 feet and 10×4 feet. The 8×4 sheet is the industry standard and suits most furniture and cabinetry work. The 10×4 sheet is made for larger surfaces such as full-height wardrobes, wall panelling and commercial installations, where fewer seams are preferred.',
+        // The 8x4-only list comes from src/lib/sizes.ts — edit it there.
+        a: `Woodlark hybrid wood veneer comes in two standard sheet sizes: 8×4 feet and 10×4 feet, and almost every design is available in both. The 8×4 sheet is the industry standard and suits most furniture and cabinetry work. The 10×4 sheet is made for larger surfaces such as full-height wardrobes, wall panelling and commercial installations, where fewer seams are preferred. A few designs are made in 8×4 only: ${eightByFourOnlyList()}. Each product page shows the sizes that design comes in.`,
         links: [{ label: 'See 8×4 and 10×4 designs', href: '/collection' }],
       },
       {

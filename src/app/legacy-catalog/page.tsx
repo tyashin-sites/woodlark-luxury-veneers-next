@@ -17,7 +17,7 @@ import { siteConfig, siteUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Catalogue (PDF) — Woodlark Hybrid Veneer',
   description:
-    'The downloadable Woodlark hybrid veneer catalogue (PDF) — the full palette of tones and finishes. All designs available in 8x4 and 10x4.',
+    'The downloadable Woodlark hybrid veneer catalogue (PDF) — the full palette of tones and finishes. Designs available in 8x4 and 10x4, with a few exceptions.',
   robots: { index: false, follow: false },
   alternates: { canonical: siteUrl('/legacy-catalog') },
   openGraph: { url: siteUrl('/legacy-catalog'), images: [siteConfig.ogImage] },
@@ -38,8 +38,8 @@ export default function LegacyCataloguePage() {
           The Woodlark <em className="text-brass not-italic font-light">Catalogue</em>
         </h1>
         <p className="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          The complete palette — every tone and finish in one place, all designs available in
-          8x4 and 10x4. Browse it here, or download a copy to share with your client or
+          The complete palette — every tone and finish in one place, designs available in
+          8x4 and 10x4, with a few exceptions. Browse it here, or download a copy to share with your client or
           specification team.
         </p>
 
