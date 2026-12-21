@@ -53,3 +53,10 @@ curl -X PUT "https://website-api.tyashin.com/api/v1/projects/6a1c9aa66933b758bf0
   -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" \
   -d '{"scriptName":"site-woodlark-luxury-veneers-next","hostnames":[],"label":"rollback"}'
 ```
+
+## Catalogue (/catalogue) and the catalogue PDF
+
+`public/catalogue/` and `public/woodlark-hybrid-veneer-catalogue.pdf` are
+build output of the flipbook source in `catalogue-source/`. To add or hold a
+design, edit `catalogue-source/src/lib/sheets.ts` and run
+`npm run build:catalogue` there; see `catalogue-source/EMBED.md`.

@@ -1,0 +1,417 @@
+/* The room. Near-darkness with a single warm pool behind the book — the light
+   in the shader and the light in the CSS are meant to read as the same light. */
+.root {
+  position: relative;
+  isolation: isolate;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+/* OPEN — nothing else on screen until the light has crossed the cover. */
+.titleWrap {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: clamp(0.9rem, 2.5vh, 1.6rem);
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.1s ease 0.25s;
+  pointer-events: none;
+}
+.titleWrap[data-done='true'] {
+  opacity: 1;
+}
+.titleHint {
+  margin: 0.9rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+/* Once the reader is past the cover the title has done its job. */
+:global(html[data-past-cover='true']) .titleWrap {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* HOLD — three lines in the margin. One margin per page, so a desktop spread
+   annotates both sheets and neither page carries a mark of its own. */
+.margins {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) clamp(1.4rem, 5vh, 3rem);
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+/* Below the spread breakpoint there is one page, and the engine has kept either
+   a column to its right (landscape) or a band beneath it (portrait) clear. The
+   writing goes wherever that space is. */
+@media (max-width: 1099px) {
+  .margins {
+    grid-template-columns: 1fr;
+    align-content: end;
+    justify-items: stretch;
+  }
+  .margins {
+    /* Clear of the sample bar, which docks to the bottom edge on small screens. */
+    padding-bottom: clamp(3.9rem, 9vh, 5.25rem);
+  }
+  .margins .margin {
+    max-width: min(34rem, 100%);
+    justify-self: stretch;
+    text-align: left;
+  }
+}
+/* Landscape: the copy sits in the reserved right-hand column, centred against
+   the sheet rather than stacked under it. */
+@media (max-width: 1099px) and (min-aspect-ratio: 115/100) {
+  .margins {
+    align-content: center;
+    justify-items: end;
+    padding-right: clamp(1rem, 3vw, 2rem);
+  }
+  .margins .margin {
+    max-width: min(24rem, calc(var(--reserved-right, 0px) - 2rem));
+  }
+}
+.margin {
+  position: relative;
+  pointer-events: auto;
+  max-width: 21rem;
+  align-self: end;
+}
+/* The writing needs a floor to sit on, but the scrim stays local to the text and
+   fades to nothing well inside its own box, so it reads as light falling off
+   rather than as a rectangle laid over the page. A full-width band across the
+   bottom would dim the lower third of every sheet, and this catalogue is sold on
+   colour — the sheets themselves stay untouched. */
+.margin::before {
+  content: '';
+  position: absolute;
+  inset: -2.6rem -3rem -2.8rem -3rem;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side ellipse at 50% 55%,
+    rgba(var(--scrim-rgb), 0.62) 0%,
+    rgba(var(--scrim-rgb), 0.4) 42%,
+    rgba(var(--scrim-rgb), 0.14) 70%,
+    rgba(var(--scrim-rgb), 0) 100%
+  );
+  pointer-events: none;
+}
+.margin[data-side='left'] {
+  justify-self: start;
+  text-align: left;
+}
+.margin[data-side='right'] {
+  justify-self: end;
+  text-align: right;
+}
+
+.code {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+}
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+.lines li {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+/* Carries ALL of the legibility on mobile now that the sheet has no scrim — a
+   crisp dark halo on the glyphs only, which never tints the finish behind them. */
+.code,
+.lines li {
+  text-shadow:
+    0 1px 3px rgba(var(--scrim-rgb), 0.9),
+    0 0 10px rgba(var(--scrim-rgb), 0.6);
+}
+
+.actions {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.margin[data-side='right'] .actions {
+  justify-content: flex-end;
+}
+.quiet {
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.7rem;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    border-color 0.18s;
+}
+.quiet:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  background: rgba(var(--scrim-rgb), 0.5);
+  border: 1px solid rgba(128,128,128,0.42);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    border-color 0.18s;
+}
+.mark:hover {
+  color: var(--ink);
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.mark[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 70%, transparent);
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+.bar {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.7rem, 2vh, 1.1rem) clamp(1rem, 3vw, 2.5rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+.bar button,
+.bar a {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.bar button:hover,
+.bar a:hover {
+  color: var(--ink);
+}
+.bar :focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.count {
+  min-width: 3.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sound[aria-pressed='true'] {
+  color: var(--accent) !important;
+}
+.plain {
+  border-bottom: 1px solid rgba(128,128,128,0.4) !important;
+  padding-bottom: 0.15rem !important;
+}
+
+/* TAKE ─────────────────────────────────────────────────────────────────── */
+.take {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(0.9rem, 3vh, 1.6rem);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  background: rgba(var(--scrim-rgb), 0.9);
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  backdrop-filter: blur(10px);
+  max-width: min(92vw, 34rem);
+}
+.takeCount {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.takeAction {
+  flex: none;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--room-page);
+  background: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.takeAction[aria-disabled='true'] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.takeAction:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ENTER, stubbed ───────────────────────────────────────────────────────── */
+.enter {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: color-mix(in oklab, #000 72%, transparent);
+  backdrop-filter: blur(4px);
+}
+.enterCard {
+  max-width: 26rem;
+  padding: 2rem;
+  background: rgba(var(--scrim-rgb), 0.96);
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  text-align: center;
+}
+.enterCode {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+}
+.enterBody {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.enterNote {
+  margin: 0 0 1.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.enterCard button {
+  font: inherit;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  padding: 0.6rem 1.2rem;
+  color: var(--room-page);
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+
+/* Mobile: one full-bleed sheet, so the margin copy stacks under it rather than
+   beside it, and both margins collapse into one column. */
+@media (max-width: 640px) {
+  .barLabel {
+    display: none;
+  }
+  .bar {
+    font-size: 0.68rem;
+    padding: 0.6rem 0.85rem;
+  }
+  .margin[data-side='right'] {
+    justify-self: stretch;
+    text-align: left;
+  }
+  .lines li {
+    font-size: 0.82rem;
+  }
+  .take {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    max-width: none;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+/* ── Prototype: portrait-phone full-bleed ────────────────────────────────────
+ * The sheet fills the viewport and every control overlays it. Gated by the
+ * data-mobilefull attribute, which the engine sets whenever it runs full-bleed
+ * (MOBILE_FULL_BLEED in engine.ts). Scrims are room-aware via --scrim-rgb, so
+ * they darken under Gallery/Evening and lighten under Daylight, keeping the
+ * text legible without a hard panel.
+ *
+ * NO scrim over the sheet: this catalogue is sold on colour, and on a phone the
+ * bottom gradient dimmed most of the finish. With the controls gone the only
+ * overlay left is the small code label, which carries its own text-shadow — so
+ * the sheet renders full and colour-true, edge to edge.
+ */
+[data-mobilefull='on'] .margins {
+  align-content: end;
+  justify-items: stretch;
+  padding: 0 clamp(1rem, 5vw, 1.6rem) clamp(1.1rem, 4vh, 1.9rem);
+}
+/* The per-line local scrim is dropped and the copy runs the full width; the
+   code label's text-shadow alone keeps it legible without tinting the sheet. */
+[data-mobilefull='on'] .margin::before {
+  display: none;
+}
+[data-mobilefull='on'] .margin {
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleWrap,
+  .margins {
+    transition: none;
+  }
+}
