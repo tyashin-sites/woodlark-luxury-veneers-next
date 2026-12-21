@@ -1,0 +1,27 @@
+{
+  "name": "woodlark-flipbook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "build:embed": "NEXT_PUBLIC_BASE_PATH=/catalogue WOODLARK_INDEX=true next build",
+    "build:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-pdf.mjs",
+    "build:catalogue": "node scripts/build-catalogue.mjs"
+  },
+  "dependencies": {
+    "next": "^16.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.171.0",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^5"
+  }
+}

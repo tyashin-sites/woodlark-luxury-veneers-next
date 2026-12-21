@@ -1,0 +1,148 @@
+/*
+ * Woodlark — The Light Room.
+ * Tokens mirror the live site (woodlarkveneer.com) so the pilot reads as the
+ * same house: walnut-deep, cream, brass, a display serif over a clean sans.
+ */
+:root {
+  --walnut-deep: #1a120c;
+  --walnut: #3a2a1c;
+  --cream: #f8f3eb;
+  --brass: #c29a5f;
+  /* Brass is too pale for body text on cream; this is the same hue, darkened
+     to clear contrast against the cream ground. */
+  --brass-ink: #8a6a34;
+
+  /* Defaults for the overlay; lib/rooms.ts overrides these per room. */
+  --room-page: #060504;
+  --ink: #f8f3eb;
+  --ink-soft: rgba(248, 243, 235, 0.72);
+  --accent: #c29a5f;
+  --scrim-rgb: 5, 4, 3;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', Times, serif;
+  --font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--walnut-deep);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--walnut-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: 3px;
+}
+
+/*
+ * When the WebGL book is running it becomes the reading experience and the
+ * plain catalogue steps out of the way — out of sight, out of the tab order,
+ * and out of the accessibility tree, so there is exactly one of everything.
+ *
+ * It is never removed from the markup: the server-rendered catalogue is what a
+ * crawler receives, and /sheets serves the same content with no JavaScript at
+ * all, so indexing never depends on this class doing the right thing.
+ */
+/* The room is chosen at runtime (see lib/rooms.ts) and painted onto these
+   custom properties, so everything outside the canvas relights with it. */
+html[data-book='on'] {
+  background: var(--room-page, #060504);
+  /* The book is a discrete pager, not a scroll page: one gesture turns one
+     leaf. Lock native scrolling/overscroll so a swipe or wheel only pages. */
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+html[data-book='on'] body {
+  background: var(--room-body, radial-gradient(115% 85% at 50% 44%, #241a10 0%, #120d08 58%, #060504 100%));
+  color: var(--ink, #f8f3eb);
+  overflow: hidden;
+  height: 100dvh;
+}
+html[data-book='on'] .plain-layer {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--walnut-deep);
+  color: var(--cream);
+  text-decoration: none;
+  transition: top 0.15s;
+}
+.skip:focus {
+  top: 0.75rem;
+}
+
+.draft-note {
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--brass) 22%, transparent);
+  color: color-mix(in oklab, var(--walnut-deep) 78%, transparent);
+}
+html[data-book='on'] .draft-note {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
