@@ -1,13 +1,24 @@
 import Link from 'next/link';
 import { siteConfig, whatsappLink } from '@/lib/site';
 
-export function Footer({ blogHasPosts = false }: { blogHasPosts?: boolean }) {
+export function Footer({
+  blogHasPosts = false,
+  logoUrl,
+}: {
+  blogHasPosts?: boolean;
+  /** Brand-kit dark-background logo only: the light one would not read on walnut. */
+  logoUrl?: string;
+}) {
   const a = siteConfig.address;
   return (
     <footer className="bg-walnut-deep text-cream/90 mt-24">
       <div className="container-x py-20 grid gap-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div className="font-display text-3xl tracking-[0.25em]">WOODLARK</div>
+          {logoUrl ? (
+            <img src={logoUrl} alt="Woodlark" className="h-16 w-auto max-w-[220px] object-contain" loading="lazy" />
+          ) : (
+            <div className="font-display text-3xl tracking-[0.25em]">WOODLARK</div>
+          )}
           <p className="mt-4 text-sm text-cream/60 max-w-sm leading-relaxed">
             {siteConfig.tagline}. {siteConfig.description}
           </p>
