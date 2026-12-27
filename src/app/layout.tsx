@@ -1,10 +1,12 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { BrandKitStyle } from '@/components/BrandKitStyle';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { siteConfig, siteUrl } from '@/lib/site';
+import { getBrandKit } from '@/lib/brand-kit';
 import { getBlogHasPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
@@ -68,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // SSR the blog availability once at the root so the header + footer can gate
   // the "Journal" link on whether any posts exist. Cached (revalidate) so this
   // does NOT deopt every page to dynamic rendering.
-  const blogHasPosts = await getBlogHasPosts();
+  const [blogHasPosts, { logo }] = await Promise.all([getBlogHasPosts(), getBrandKit()]);
   return (
     // PERF: inline the cream base background (#F8F3EB, the resolved value of
     // --background ≈ oklch(0.965 0.012 80)) on <html>/<body> so the theme paints
@@ -85,12 +87,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             resource AND suppress the platform inline (which keys off the link's
             absence). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c') }} />
+        <BrandKitStyle />
       </head>
       <body className="overflow-x-clip" style={{ backgroundColor: '#F8F3EB' }}>
         <div className="flex min-h-screen flex-col">
-          <Header blogHasPosts={blogHasPosts} />
+          <Header blogHasPosts={blogHasPosts} logoUrl={logo.light} />
           <main className="flex-1">{children}</main>
-          <Footer blogHasPosts={blogHasPosts} />
+          <Footer blogHasPosts={blogHasPosts} logoUrl={logo.dark} />
           <div className="fixed bottom-5 right-5 z-50">
             <WhatsAppButton
               size="sm"

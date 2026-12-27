@@ -6,7 +6,14 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { siteConfig } from '@/lib/site';
 
-export function Header({ blogHasPosts = false }: { blogHasPosts?: boolean }) {
+export function Header({
+  blogHasPosts = false,
+  logoUrl,
+}: {
+  blogHasPosts?: boolean;
+  /** Brand-kit logo; the built-in one is the fallback. */
+  logoUrl?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) =>
@@ -16,11 +23,11 @@ export function Header({ blogHasPosts = false }: { blogHasPosts?: boolean }) {
       <div className="container-x flex items-center justify-between h-16 md:h-20">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Woodlark home">
           <img
-            src="/images/woodlark-logo.jpg"
+            src={logoUrl || '/images/woodlark-logo.jpg'}
             alt="Woodlark"
             width={140}
             height={140}
-            className="h-12 md:h-14 w-auto mix-blend-multiply"
+            className="h-12 md:h-14 w-auto max-w-[180px] object-contain mix-blend-multiply"
           />
           <span className="hidden md:inline text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border pl-3">
             Hybrid Veneer
