@@ -5,7 +5,14 @@ const PROJECT_SLUG = 'varun-website-mpu8jd7d';
 const SITES_HOST = `https://${PROJECT_SLUG}.sites.tyashin.com`;
 
 const nextConfig = {
-  images: { remotePatterns: [{ protocol: 'https' as const, hostname: '**' }] },
+  images: {
+    remotePatterns: [
+      // Allowlist, never '**' and never a host where anyone can upload (*.r2.dev,
+      // Shopify, Unsplash...): /_next/image re-serves whatever it may fetch.
+      // Pages load Tyashin media directly today, so this one path is enough.
+      { protocol: 'https' as const, hostname: 'website-api.tyashin.com', pathname: '/api/v1/public/media/**' },
+    ],
+  },
   typescript: { ignoreBuildErrors: true },
   env: {
     NEXT_PUBLIC_TYASHIN_API_KEY: process.env.TYASHIN_API_KEY || '',

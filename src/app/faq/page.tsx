@@ -58,7 +58,7 @@ export default function FaqPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />
 
       <section className="container-x pt-24 md:pt-32 pb-10">
         <nav aria-label="Breadcrumb" className="mb-8">

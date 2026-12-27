@@ -60,7 +60,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       <article className="container-x max-w-3xl pt-16 md:pt-24 pb-24">
         <a
