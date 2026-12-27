@@ -7,7 +7,7 @@ import { HybridVeneerIntro } from '@/components/HybridVeneerIntro';
 import { getProductBySlug, listProducts, listCategories, toView } from '@/lib/api';
 import { optimizedSrc, imgSrcSet, shareImage, HERO_WIDTHS, PRODUCT_HERO_SIZES } from '@/lib/img';
 import { siteConfig, siteUrl, pageMetadata } from '@/lib/site';
-import { availableSizes, describeSizes, SIZE_LABEL } from '@/lib/sizes';
+import { availableSizes, describeSizes } from '@/lib/sizes';
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const description =
     p.shortDescription ??
     `${p.name} hybrid veneer from Woodlark — available in ${describeSizes(availableSizes(p.sku || p.name))} sheets with consistent tone and grain at project scale.`;
-  // Adds Twitter Card alongside canonical + OG. Product JSON-LD is emitted by
+  // Adds Twitter Card alongside canonical + OG. The page JSON-LD is emitted by
   // the page body below.
   // `shareImage` bounds the width — the stored URL is a full-resolution camera
   // original, which scrapers won't fetch.
@@ -65,25 +65,23 @@ export default async function ProductPage({ params }: Params) {
 
   const enquiryMsg = `Hello Woodlark, I'd like more information about ${view.name}${view.sku ? ` (${view.sku})` : ''}.`;
 
+  const pageUrl = siteUrl(`/products/${view.slug}`);
+  const image = shareImage(view.image);
+  // ItemPage, not Product: the site shows no prices anywhere (customer
+  // directive, 2026-12-12), and Search Console rejects a Product that has no
+  // offers, review or aggregateRating. Keep this node: on a page that declares
+  // neither type, the Tyashin edge adds its own Product with an Offer.
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: view.name,
-    sku: view.sku,
-    image: shareImage(view.image),
+    '@type': 'ItemPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `${view.name} Hybrid Veneer Sheet`,
     description: product.description,
-    brand: { '@type': 'Brand', name: 'Woodlark' },
-    category: view.category,
-    url: siteUrl(`/products/${view.slug}`),
-    // Sheet sizes as data (src/lib/sizes.ts), matching what the page shows.
-    additionalProperty: view.availableSizes.map((s) => ({
-      '@type': 'PropertyValue',
-      name: 'Sheet size',
-      value: SIZE_LABEL[s],
-    })),
-    // No `offers`: the site shows no prices anywhere (customer directive,
-    // 2026-12-12). Pricing is by enquiry, through a dealer or WhatsApp — the
-    // product record's price field must never reach the page or its JSON-LD.
+    primaryImageOfPage: image
+      ? { '@type': 'ImageObject', contentUrl: image, name: `Woodlark ${view.name}`, caption: view.imageAlt }
+      : undefined,
+    publisher: { '@type': 'Organization', name: 'Woodlark' },
   };
 
   return (
