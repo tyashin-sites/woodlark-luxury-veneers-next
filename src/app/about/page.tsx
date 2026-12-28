@@ -13,9 +13,9 @@ export const metadata = pageMetadata({
 const pillars = [
   {
     k: 'Consistency',
-    title: 'The same sheet, every time.',
+    title: 'The same design, every time.',
     body:
-      'The tone you specify is the tone you receive — across one wall, ten rooms, or three hundred. No batch-to-batch surprise, no design drift halfway through a project.',
+      'The design and grain you specify are the ones you receive, across one wall, ten rooms or three hundred. Tone is held as close as real wood allows from one production lot to the next.',
   },
   {
     k: 'Built for scale',

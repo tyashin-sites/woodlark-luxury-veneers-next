@@ -43,7 +43,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: 'what-is-hybrid-veneer',
         q: 'What is hybrid veneer, and how is it different from natural veneer?',
-        a: 'Hybrid veneer, like Woodlark, is engineered to combine the aesthetic beauty of natural wood with far greater consistency and availability. With natural veneer every sheet varies in colour, grain and texture depending on the tree it came from. Hybrid wood veneer is designed so that every sheet looks and feels uniform: the same grain pattern, tone and finish across every sheet in a batch and across future replenishments. For projects that need matching surfaces across rooms, or over time, hybrid veneer is the more reliable choice.',
+        a: 'Hybrid veneer, like Woodlark, is engineered to combine the aesthetic beauty of natural wood with far greater consistency and availability. With natural veneer every sheet varies in colour, grain and texture depending on the tree it came from. Hybrid wood veneer is made to a fixed design, so the grain pattern and finish repeat from sheet to sheet and on future orders, with tone held as close as possible between production lots. For projects that need matching surfaces across rooms, or over time, hybrid veneer is the more reliable choice.',
         links: [{ label: 'Browse the collection', href: '/collection' }],
       },
       {
@@ -76,7 +76,8 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: 'consistency-across-sheets',
         q: 'What makes Woodlark veneer consistent across sheets?',
-        a: 'Consistency is the core of what makes Woodlark a hybrid veneer brand. Each design is produced to a fixed specification, so the grain pattern, colour tone and texture stay uniform across every sheet, whether you order ten sheets or a thousand. When you reorder weeks or months later you receive the same design, with no batch-to-batch colour drift. That is the fundamental advantage over natural veneer, where no two sheets are ever identical.',
+        a: 'Consistency is the core of what makes Woodlark a hybrid veneer brand. Each design is produced to a fixed specification, so the grain pattern and texture repeat across every sheet, whether you order ten sheets or a thousand. Tone is held to the closest practical consistency. Because the veneer starts with real wood logs that are then dyed, a slight difference in shade can appear between production lots. This is natural and is not a quality defect. For panels that sit side by side, order the full quantity together so they come from one lot.',
+        links: [{ label: 'Why lots can differ, and how to plan', href: '/blog/natural-variation-in-hybrid-veneer-lot-to-lot' }],
       },
       {
         id: 'modern-interior-styles',
@@ -156,7 +157,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: 'repeat-availability',
         q: 'Is the same veneer design guaranteed to be available for repeat or ongoing orders?',
-        a: 'Yes, and this is one of Woodlark’s most important commitments. Every design in the Woodlark catalogue is maintained in continuous availability. Whether you are completing a large project in phases or returning months later for additional material, the same design, in the same colour and grain, will be available. This matters most on commercial projects and for dealers managing large client accounts.',
+        a: 'Yes, and this is one of Woodlark’s most important commitments. Every design in the Woodlark catalogue is maintained in continuous availability. Whether you are completing a large project in phases or returning months later for additional material, the same design will be available with the same grain pattern. A later order may come from a different production lot, so expect a very close match in tone, not an exact one. This matters most on commercial projects and for dealers managing large client accounts.',
       },
       {
         id: 'supply-regions',
